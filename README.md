@@ -10,3 +10,7 @@ The aim of this project is to explore the microtexts of the *Aeolus* episode as 
 
 See [TODO.md](TODO.md) for outstanding work. See [AGENTS.md](AGENTS.md) and [CONTEXT.md](CONTEXT.md) for project conventions and terminology.
 
+## License
+
+- The prose in `manuscripts/` (and associated webpage files, e.g. `dh2027/` and relevant files in `articles/`) are copyright Jasper Harrington and Michael Falk ([LICENSE](LICENSE))
+- Other files this repository: [MIT License](LICENSE.md)
