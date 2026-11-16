@@ -19,3 +19,12 @@ for outstanding work. See
 and
 [CONTEXT.md](https://uom-digital-studies.github.io/aeolus-microtexts/CONTEXT.md)
 for project conventions and terminology.
+
+## License
+
+- The prose in `manuscripts/` (and associated webpage files,
+  e.g. `dh2027/` and relevant files in `articles/`) are copyright Jasper
+  Harrington and Michael Falk
+  ([LICENSE](https://uom-digital-studies.github.io/aeolus-microtexts/LICENSE))
+- Other files this repository: [MIT
+  License](https://uom-digital-studies.github.io/aeolus-microtexts/LICENSE.md)

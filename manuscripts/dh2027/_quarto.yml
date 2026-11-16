@@ -4,6 +4,7 @@ project:
 
 manuscript:
   article: index.qmd
+  manuscript-url: https://uom-digital-studies.github.io/aeolus-microtexts/dh2027
 
 format:
   html: default
