@@ -1,6 +1,6 @@
 ---
 title: "LLM-Assisted Close Reading"
-subtitle: "The 'Aeolus' Episode of James Joyce's *Ulysses*"
+subtitle: "The \"Aeolus\" Episode of James Joyce's *Ulysses*"
 author:
   - name: Jasper Harrington
     affiliation: University of Melbourne
@@ -11,10 +11,10 @@ author:
     orcid: 0000-0001-9261-8390
     email: michael.falk@unimelb.edu.au
     url: https://michaelfalk.io
-bibliography: aeolus-microtexts.bib
+bibliography: references.bib
 date: last-modified
 abstract: |
-  In this presentation, we report on our experiments performing LLM-assisted close reading of the 'Aeolus' episode of James Joyce's *Ulysses*. The aim is twofold: (1) to explore Joyce's use of media discourse in the episode; (2) to develop rigorous, reproducible methods for LLM-assisted close reading. For this initial presentation, we explain our reproducible pipeline, initial experimental results, validation of the LLM analysis against classic lexicon-based sentiment analysis, and initial impressions of close reading one section of 'Aeolus' in the light of the results.
+  In this presentation, we report on our experiments performing LLM-assisted close reading of the "Aeolus" episode of James Joyce's *Ulysses*. The aim is twofold: (1) to explore Joyce's use of media discourse in the episode; (2) to develop rigorous, reproducible methods for LLM-assisted close reading. For this initial presentation, we explain our reproducible pipeline, initial experimental results, validation of the LLM analysis against classic lexicon-based sentiment analysis, and initial impressions of close reading one section of "Aeolus" in the light of the results.
 number-sections: true
 ---
 
@@ -25,7 +25,7 @@ library(aeolusmicrotexts)
 aeolus <- load_aeolus()
 ```
 
-In this presentation, we report on our experiments performing LLM-assisted close reading of the 'Aeolus' episode of James Joyce's *Ulysses*. The 'Aeolus' episode marks a crucial "hermeneutic shift" in the novel [@lawrence_aeolus_1980, 392]. In prior episodes, the novel's language is primarily transparent and referential, as Joyce tries to create the illusion of a stream of consciousness; in 'Aeolus', new voices are introduced, in the form of newspaper headlines, which interrupt the stream of consciousness and render the language opaque. Who is speaking? Is there a consciousness behind the words? Where is the divide between nature and artifice, between art and life? This "hermeneutic shift" continues in later episodes of the novel, as the language becomes increasingly opaque and self-referential.
+In this presentation, we report on our experiments performing LLM-assisted close reading of the "Aeolus" episode of James Joyce's *Ulysses* [@joyce_ulysses_2025]. The "Aeolus" episode marks a crucial "hermeneutic shift" in the novel [@lawrence_aeolus_1980, 392]. In prior episodes, the novel's language is primarily transparent and referential, as Joyce tries to create the illusion of an stream of consciousness; in "Aeolus", new voices are introduced, in the form of newspaper headlines, which interrupt the stream of consciousness and render the language opaque. Who is speaking? Is there a consciousness behind the words? Where is the divide between nature and artifice, between art and life? This "hermeneutic shift" continues in later episodes of the novel, as the language becomes increasingly opaque and self-referential.
 
 Our aims in this paper are twofold:
 
@@ -39,21 +39,21 @@ This abstract is a quarto notebook. Code for all figures and calculations can be
 
 # Literature Review {#sec-lit-review}
 
-Like all episodes of *Ulysses*, 'Aeolus' has been subject to intense analysis. For this presentation, we survey the literature on media discourse in 'Aeolus'. In a classic article, @mcluhan_joyce_1954 argues that *Ulysses* reflects the temporal rhythms of the news media. Like a daily newspaper, Joyce's stream-of-consciousness technique realises "a continuous present for events past, present and future" [-@mcluhan_joyce_1954, 46]. McLuhan sees a deep harmony between the stream of consciousness and media discourse in *Ulysses*. Subsequent scholars have reversed McLuhan's judgment. @lawrence_aeolus_1980, @schneider_mediatization_1989 and @radak_aeolus_2017 all argue that the newspaper headlines in 'Aeolus' are intrusive, and disrupt the stream of consciousness.
+Like all episodes of *Ulysses*, "Aeolus" has been subject to intense analysis. For this presentation, we survey the literature on media discourse in "Aeolus". In a classic article, @mcluhan_joyce_1954 argues that *Ulysses* reflects the temporal rhythms of the news media. Like a daily newspaper, Joyce's stream-of-consciousness technique realises "a continuous present for events past, present and future" [-@mcluhan_joyce_1954, 46]. McLuhan sees a deep harmony between the stream of consciousness and media discourse in *Ulysses*. Subsequent scholars have reversed McLuhan's judgment. @lawrence_aeolus_1980, @schneider_mediatization_1989 and @radak_aeolus_2017 all argue that the newspaper headlines in "Aeolus" are intrusive, and disrupt the stream of consciousness.
 
-We build on these readings in two ways. First, we re-adjudicate the dispute between McLuhan and his followers. Is it really true that the headlines are intrusive and disruptive, or do they in fact split the chapter into rational units? Second, we consider 'mediatization' in a new context, considering how the form of the chapter resonates with contemporary social media.
+We build on these readings in two ways. First, we re-adjudicate the dispute between McLuhan and his followers. Is it really true that the headlines are intrusive and disruptive, or do they in fact split the chapter into rational units? Second, we consider "mediatization" in a new media context, considering how the form of the chapter resonates with contemporary social media.
 
-To do this, we split 'Aeolus' on the headlines, converting the episode into `r aeolus |> nrow()` "microtexts". We study these microtexts as though they were social media posts, to see if these reveals new patterns in the language.
+To do this, we split "Aeolus" on the headlines, converting the episode into `r aeolus |> nrow()` "microtexts". We study these microtexts as though they were social media posts, to see if this reveals new patterns in the language.
 
-The principal analytic method we use is sentiment analysis, which was originally developed for social media analysis, but has subsequently become a crucial tool for plot analysis [@elkins_shapes_2022; @franta_sentiment_2024; @kim_sentiment_2022; @falk_romanticism_2024, chapter 6]. In this project, we draw on recent research by @ornstein_how_2025 and @mens_positioning_2025 to formulate a reproducible pipeline for LLM-based sentiment analysis, as explained below. For comparison, we apply the afinn [@nielsen_new_2011], bing [@hu_mining_2004] and syuzhet [@jockers_syuzhet_2015] sentiment lexicons to Aeolus for sentiment analysis,  using @hutto_vader_2014's method for normalising the scores. As we explain in @sec-methodology, LLMs have caused an upheaval in sentiment analysis, allowing much more context-sensitive data extraction at the cost of reliability and interpretability.
+The principal analytic method we use is sentiment analysis, which was originally developed for social media analysis, but has subsequently become a crucial tool in literary criticism [@elkins_shapes_2022; @franta_sentiment_2024; @kim_sentiment_2022; @falk_romanticism_2024, chapter 6]. In this project, we draw on recent research by @ornstein_how_2025 and @mens_positioning_2025 to formulate a reproducible pipeline for LLM-based sentiment analysis. To validate the LLM results, we apply the afinn [@nielsen_new_2011], bing [@hu_mining_2004] and syuzhet [@jockers_syuzhet_2015] sentiment lexicons to Aeolus for sentiment analysis,  using @hutto_vader_2014's method for normalising the scores. As we explain in @sec-methodology, LLMs have caused an upheaval in sentiment analysis, allowing much more context-sensitive data extraction at the cost of reliability and interpretability.
 
 # Methodology: The Reproducible Pipeline {#sec-methodology}
 
-LLMs are powerful but flawed tools for text analysis. In our view, existing practices of open, reproducible scholarship are already sufficient to realise much of the power while mitigating the flaws.
+LLMs are powerful but flawed tools for text analysis. In our view, text analysts need to significantly extend the core principles of open, reproducible research in order to accomodate LLMs.
 
 LLMs are powerful primarily because of *in-context learning* and *structured outputs*. In-context learning is a powerful technique for controlling the LLM's response to data: the researcher provides contextual clues in the prompt, enabling the LLM to respond more sensitively to the input data [@ornstein_how_2025, 269] Structured outputs make the output easier to process, by ensuring that it conforms to a provided json schema [@openai_structured_data_docs]. This does not prevent hallucinations, but does ensure that data is uniformly formatted for processing. 
 
-They are flawed because they are inherently *inexplicable* and *unreliable*. The problem of LLM explicability is well known [@goebel_explainable_2018]. LLMs have billions or trillions of parameters that defy interpretation. Existing models have no power of introspection, meaning that they can never give genuine explanations of their own actions. The problem of LLM unreliability has only recent been subject to serious research [@barke_agents_2026; @rabanser_towards_2026]. Early research is not promising: as LLMs have become more capable, they have not been getting more reliable. Even as LLMs have become more capable, their consistency, robustness, predictability, calibration and safety have hardly improved [@rabanser_towards_2026].
+They are flawed because they are inherently *inexplicable* and *unreliable*. The problem of LLM explicability is well known [@goebel_explainable_2018]. LLMs have billions or trillions of parameters that defy interpretation. Existing models have no power of introspection, meaning that they can not give genuine accounts of their own actions. The problem of LLM unreliability has only recent been subject to serious research [@barke_agents_2026; @rabanser_towards_2026]. Early research is not promising. Even as LLMs have become more *capable*, their *reliability* has hardly improved; @rabanser_towards_2026 demonstrate this capability-reliability gap across five reliability criteria: consistency, robustness, predictability, calibration and safety.
 
 To address these flaws, we adopt the following principles for our pipeline:
 
@@ -84,7 +84,7 @@ results <- read_run(run_id = "20261019-131523_v0.2.0.9000")
 | `research_question` | Which research question is passed to the LLM: one of `"sentiment"` \| `"nationalism"` \| `"ugc"` |
 | `model` | Name of the Ollama model that is passed to `ollama pull`, e.g. `"llama3.2:1b"` |
 | `context_variant` | Which contextual clue is passed to the LLM: `"no_context"` (no information about where the text comes from), `"ulysses_context"` (LLM is told the text is from *Ulysses*), `"media_text_context"` (LLM is told that the text is social media text) |
-| `granularity` | How 'Aeolus' is tokenised; it is either split into each `"microtext"`, or into each `"sentence"` |
+| `granularity` | How "Aeolus" is tokenised; it is either split into each `"microtext"`, or into each `"sentence"` |
 | `include_headlines` | boolean; whether the headlines should be included in the corpus for analysis |
 | `microtext` | Since the table has one row per unit, and each microtext could be split into multiple sentences, each row is labelled with the numeric id of each microtext. |
 | `unit_index` | Since each microtext may be split into a sub-unit (the sentence), each row is labelled with a numeric index of the sub-unit (if `granularity == 'microtext'`), this is always `1`, since each microtext consists of 1 unit only. |
@@ -94,7 +94,7 @@ results <- read_run(run_id = "20261019-131523_v0.2.0.9000")
 
 : Data schema for experimental results {#tbl-result-schema}
 
-As part of our research compendium, we provide a utility allowing researchers to see exactly how the LLM is prompted. Since we run the LLMs locally, we have full control over the exact prompt: it appears that cloud providers sometimes modify user prompts without warning. Below, we give an example of a prompt that would be sent to Ollama (with the microtext truncated for space). We gave three tasks to the LLMs. In the body of this abstract, we discuss only the first task, sentiment analysis. Other results are shown in @sec-other-rqs.
+As part of our research compendium, we provide a utility allowing researchers to see exactly how the LLM is prompted. Since we run the LLMs locally, we have full control over the exact prompt. (It appears that cloud providers sometimes modify user prompts without warning.) Below, we give an example of a prompt that would be sent to Ollama (with the microtext truncated for space). We gave three tasks to the LLMs. In the body of this abstract, we discuss only the first task, sentiment analysis. Other results are shown in @sec-other-rqs.
 
 ```{r}
 preview_prompt(
@@ -175,7 +175,7 @@ The three models also vary in their response to the contextual clues. For clarit
 - `ulysses_context`: "This text is from James Joyce's novel Ulysses."
 - `no_context`: [No text injected to describe the text to be classified.]
 
-The three models also give remarkably different results based on the segmentation of the text. This is also a problem in traditional sentiment analysis, but to a much lesser degree. In traditional sentiment analysis, each word is scored deterministically, and then the researcher chooses how to aggregate the word-level scores. In LLM-based sentiment analysis, the text is scored as a whole; different segmentations lead to incommensurable scores, which are therefore hard to aggregate. 
+The three models also give remarkably different results based on the segmentation of the text. This is also a problem in traditional sentiment analysis, but to a much lesser degree. In traditional sentiment analysis, each word is scored deterministically, and then the researcher chooses how to aggregate the word-level scores. In LLM-based sentiment analysis, the text is scored as a whole; different segmentations lead to incommensurable scores, which are therefore hard to aggregate.
 
 All models showed some sensitivity to this changes, but `deepseek-v2:16b` showed especial sensitivity. For example, when asked to score each microtext as a complete unit, it never gave a negative score except when no contextual clue was injected into the prompt.
 
@@ -247,7 +247,6 @@ normalised_scores |>
   )
 ```
 
-
 ```{r}
 #| label: tbl-consensus
 #| tbl-cap: The sentiment lexicons agree on fewer than half the microtexts.
@@ -305,8 +304,7 @@ lexicon_plot <- normalised_scores |>
   ggplot2::theme_light()
 ```
 
-
-How can this analysis actually assist close reading? In this presentation, we briefly consider the case of Microtext #45 (@fig-close-reading). #45 is an especially interesting section of 'Aelous' for two reasons. First, one of the characters expresses—or rather quotes—virulent nationalist and anti-Semitic sentiments. Second, it is the only part of *Ulysses* for which we possess a recording in James Joyce's voice.
+How can this analysis actually assist close reading? In this presentation, we briefly consider the case of Microtext #45 (@fig-close-reading). #45 is an especially interesting section of "Aeolus" for two reasons. First, one of the characters expresses—or rather quotes—virulent nationalist and anti-Semitic sentiments. Sentiment analysis should give a high reading for this microtext. Second, it is the only part of *Ulysses* for which we possess a recording in James Joyce's voice. Since Joyce chose to record this microtext, is it an outlier in some respect?
 
 ```{r}
 #| label: fig-close-reading
@@ -325,7 +323,7 @@ llm_plot
 lexicon_plot
 ```
 
-In our perspective, Microtext #45 does not have a strong emotional polarity. It certainly contains negative sentiments, but these are refracted through quotation. The microtext has four main components: the headline ("FROM THE FATHERS"); one character's inner monologue (Stephen's); another character's recitation of a nationalist, anti-Semitic speech printed in the newspaper (J. J. O'Molloy reciting John F. Taylor); and the narrator's bemused comments on the action.
+In our perspective, Microtext #45 does not have a strong emotional polarity. It certainly contains negative sentiments, but these are refracted through quotation. The microtext has four main components: the headline ("FROM THE FATHERS"); one character's stream of consciousness (Stephen's); another character's recitation of a nationalist, anti-Semitic speech printed in the newspaper (J. J. O'Molloy reciting John F. Taylor); and the narrator's bemused comments on the action.
 
 As we will show in the presentation, out initial LLM results give us few clues about how to interpret the texture of this passage. They give the entire microtext a score, without any clues as to what features of the text have influenced the score. By contrast, the lexicon-based approach immediately draws the reader's attention to sentiment-laden words (@tbl-45-words), which provides a basis for critical discussion. Which words are identified as sentiment-laden? Is this machine judgment reasonable in the context of the microtext? How do these judgements prompt us to re-read the passage?
 
@@ -349,9 +347,9 @@ classic_sentiment_analysis |>
 This is a work-in-progress presentation, so we conclude with our plans for future work. We have 3 key plans:
 
 1. Repeat the experiments with larger and more recent LLMs, now that we have access to a more recent version of Ollama. We expect that larger and more capable models will be more reliable, though there are good reasons to doubt this.
-2. Include a "reasoning" field in the research question schemas, so that LLMs are obliged to provide a rationale for their scores. This may increase the interpretability of the results, thus making them more useful for close reading.
-3. Construct a dataset of human scores to for a third point of validation.
-4. Quantify our notions of "calibration," "discrimination" and "prompt sensitivity" (adapting @rabanser_towards_2026) to help develop a shared computational language for evaluating LLM research assistants.
+2. Include "reasoning" or "keywords" fields in the research question schemas, so that LLMs are obliged to provide a rationale for their scores. This may increase the interpretability of the results, thus making them more useful for close reading.
+3. Construct a dataset of human annotations to for a third point of comparison.
+4. Quantify our notions of "calibration," "discrimination" and "prompt sensitivity" (adapting @rabanser_towards_2026) using Krippendorff's $\alpha$ [@hayes_answering_2007], by introducing new prompt- and environment-deformations to the experiments.
 
 In the long run, LLMs will only be useful for literary criticism if they can be effectively harnessed to enrich our subjective experience of texts. This new technology has not altered the fundamental aim of algorithmic criticism: to "channel the heightened objectivity made possible by the machine into the cultivation of those heightened subjectivities necessary for critical work" [@ramsay_reading_2011, ix].
 
@@ -361,7 +359,7 @@ In the long run, LLMs will only be useful for literary criticism if they can be 
 
 In addition to sentiment analysis, we also performed thematic analysis using the LLMs. Initial results are shown here for interest.
 
-The second task we gave the LLMs was: `r nationalism_schema$type@description`. Results were similar to the sentiment analysis questions. All the models showed good calibration (the numerical score corresponded to the label given by the model), but varied in their prompt sensitivity and judgments.
+The second task we gave the LLMs was: "`r nationalism_schema$type@description`". Results were similar to the sentiment analysis questions. All the models showed good calibration (the numerical score corresponded to the label given by the model), but varied in their prompt sensitivity and judgements.
 
 ```{r}
 #| label: fig-nationalism-microtext
@@ -396,7 +394,7 @@ results |>
   llm_facetted_barplot()
 ```
 
-The third task we gave the LLMs was: `r ugc_schema$type@description`. Here the two smaller models failed. Their calibration was maximally poor: they labelled every microtext as "ugc" even if awarding a negative score. This poor calibration was repeated when the LLMs analysed the microtexts on the sentence level. The larger model showed good calibration and discrimination: the 'Aeolus' episode comments ironically on media discourse; the actual fabric of the episode, with its dialogue and streams of consciousness, rarely resembles media discourse on the surface.
+The third task we gave the LLMs was: "`r ugc_schema$type@description`". Here the two smaller models failed. Their calibration was maximally poor: they labelled every microtext as "ugc" even if awarding a negative score. This poor calibration was repeated when the LLMs analysed the microtexts on the sentence level. The larger model showed good calibration and discrimination: the "Aeolus" episode comments ironically on media discourse; the actual fabric of the episode, with its dialogue and streams of consciousness, rarely resembles media discourse on the surface.
 
 The poor results may have been the fault of our research question schema. Due to an oversight, the LLM was only given two labels to choose from: `"ugc"` and `"other"`. There was no third label for results in the middle of the scale. Since in our setup, the LLM outputs the label before it outputs the numerical score, the numerical score directly depends on the label. It is surprising that the calibration between score and label was so poor on two of the models despite this.
 
@@ -441,7 +439,7 @@ $$
 compound = \frac{sum(pos) + sum(neg)}{\sqrt{(sum(pos) + sum(neg))^2 + \alpha}}
 $$ {#eq-vader-normalisation}
 
-Where $pos$ is the sum of positively-scored words in the text, $neg$ is the sum of negatively-scored words, and $\alpha$ is the expected maximum score for a given text. VADER gives a score between -4 and 4 for each word, and is calibrated to short social media texts such as tweets. They empirically determined $\alpha$ to be $15$. Since two of our lexicons, *bing* and *afinn*, simply give a text label to each word (`"positive"` or `"negative"`), we determined $\alpha$ differently. We convert the labels to a $-1$ and $1$, and then inspect the distribution (@fig-classic-scores-dist). Although *syuzhet* occasionally returns more extreme scores, we determine $10$ as the most appropriate value for $\alpha$ on our scale.
+Where $pos$ is the sum of positively-scored words in the text, $neg$ is the sum of negatively-scored words, and $\alpha$ is the expected maximum score for a given text. @hutto_vader_2014's own sentiment lexicon gives a score between -4 and 4 for each word, and is calibrated to short social media texts such as tweets. They empirically determined $\alpha$ to be $15$. Since two of our lexicons, *bing* and *afinn*, simply give a text label to each word (`"positive"` or `"negative"`), we determined $\alpha$ differently. We convert the labels to a $-1$ and $1$, and then inspect the distribution (@fig-classic-scores-dist). Although *syuzhet* occasionally returns more extreme scores, we determine $10$ as the appropriate value for $\alpha$ on our scale.
 
 ```{r}
 #| label: fig-classic-scores-dist
@@ -461,8 +459,8 @@ classic_sentiment_scores |>
 
 # AI Declaration
 
-We used Posit Assistant to assist writing the orchestration code and to document our design decisions for the research compendium. All agent-facing documentation is available in the Github repository for this project in the `docs/` directory or the project root. The code in this abstract was hand-written, with occasional recourse to AI to help identify bugs. All code in the project, whether handwritten or drafted with AI assistance, has been reviewed line-by-line by a human, and we take full responsibility for every line.
+All prose in this abstract was human-authored without exception. No AI copyediting, reference summarisation or other AI writing assistance was used.
 
-All prose in this abstract was human-authored without exception.
+We used Posit Assistant to assist writing the orchestration code and to document our design decisions for the research compendium. All agent-facing documentation is available in the Github repository under `docs/`. The code in this abstract was hand-written, with occasional recourse to AI to help identify bugs. All code in the project, whether handwritten or drafted with AI assistance, has been reviewed line-by-line by a human, and we take full responsibility for every line.
 
 # References
